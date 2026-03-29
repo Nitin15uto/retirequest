@@ -34,3 +34,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# swp
+*.swp
+
+# venv
+venv/
+ml_service/venv/
+ml_service/__pycache__/

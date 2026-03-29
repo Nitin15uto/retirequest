@@ -65,6 +65,11 @@ export const useChatStore = create<ChatStore>((set, get) => ({
         })
       });
 
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Server error');
+      }
+
       if (!response.body) throw new Error('No response body');
       
       const reader = response.body.getReader();
@@ -121,7 +126,7 @@ export const useChatStore = create<ChatStore>((set, get) => ({
         });
       }
       
-    } catch (error) {
+    } catch (error: any) {
       console.error('Chat error:', error);
       set((state) => ({
         messages: [
@@ -129,7 +134,7 @@ export const useChatStore = create<ChatStore>((set, get) => ({
           {
             id: crypto.randomUUID(),
             role: 'system',
-            content: '⚠️ RetireBot is currently having trouble connecting. Please check if the ML service is running or try again later.',
+            content: `⚠️ Error: ${error.message || 'RetireBot is currently having trouble connecting.'}`,
             timestamp: new Date()
           }
         ],

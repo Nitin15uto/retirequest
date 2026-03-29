@@ -125,12 +125,14 @@ begin
     update profiles set
       xp = (current_xp + amount) - needed_xp,
       level = current_level + 1,
-      total_chat_xp = total_chat_xp + amount
+      total_chat_xp = total_chat_xp + amount,
+      weekly_xp = weekly_xp + amount
     where id = uid;
   else
     update profiles set
       xp = xp + amount,
-      total_chat_xp = total_chat_xp + amount
+      total_chat_xp = total_chat_xp + amount,
+      weekly_xp = weekly_xp + amount
     where id = uid;
   end if;
 end;

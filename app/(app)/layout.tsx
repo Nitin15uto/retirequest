@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { LayoutDashboard, Award, PiggyBank, Calculator, BookOpen, Trophy, MessageSquareText } from 'lucide-react';
+import { LayoutDashboard, Award, PiggyBank, Calculator, BookOpen, Trophy, MessageSquareText, LogOut } from 'lucide-react';
 import { useUserStore } from '@/lib/store/useUserStore';
 
 const NAV_ITEMS = [
@@ -18,6 +18,10 @@ const NAV_ITEMS = [
 
 import { useEffect } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { Toaster } from 'react-hot-toast';
+import { LevelUpCinematic } from '@/components/LevelUpCinematic';
+import { XPBoosterBanner } from '@/components/XPBoosterBanner';
+import { StreakShield } from '@/components/StreakShield';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -45,17 +49,47 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             totalSaved: existingProfile.total_saved || 0,
             monthlyIncome: existingProfile.monthly_income,
             riskLevel: existingProfile.risk_level,
-            avatarStage: existingProfile.avatar_stage
+            avatarStage: existingProfile.avatar_stage,
+            streak_shield_active_until: existingProfile.streak_shield_active_until,
+            weekly_xp: existingProfile.weekly_xp,
+            last_spin_at: existingProfile.last_spin_at
           });
+        } else {
+          setMockProfile();
         }
+      } else {
+        setMockProfile();
       }
+    };
+
+    const setMockProfile = () => {
+       setProfile({
+          id: 'mock-player',
+          username: 'Financial Player ⚡',
+          age: 24,
+          level: 3,
+          xp: 450,
+          streak: 5,
+          totalSaved: 15000,
+          monthlyIncome: 45000,
+          riskLevel: 'moderate',
+          avatarStage: 0
+       });
     };
 
     if (!profile) fetchProfile();
   }, [profile, setProfile, supabase]);
+  
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    window.location.href = '/login';
+  };
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-[#0D1117] text-[#E6EDF3] relative overflow-hidden custom-scrollbar">
+      <Toaster position="top-right" />
+      <LevelUpCinematic />
+      
       {/* Dynamic Background Effects */}
       <div className="absolute top-[-50%] left-[-10%] w-[80%] h-[120%] bg-emerald/5 blur-[150px] pointer-events-none rounded-full" />
       <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[80%] bg-purple/10 blur-[150px] pointer-events-none rounded-full" />
@@ -73,16 +107,22 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </Link>
         
         {profile && (
-          <div className="mb-6 px-4 py-3 rounded-2xl bg-surface border border-border shadow-inner flex items-center gap-3">
-             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-purple to-sky border-2 border-gold flex items-center justify-center text-sm">
-                👤
+          <div className="mb-6 px-4 py-3 rounded-2xl bg-surface border border-border shadow-inner flex flex-col gap-3">
+             <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-purple to-sky border-2 border-gold flex items-center justify-center text-sm">
+                    👤
+                </div>
+                <div>
+                    <p className="font-bold text-sm truncate w-24">{profile.username}</p>
+                    <p className="text-xs text-gold font-mono tracking-widest text-shadow">Lvl {profile.level}</p>
+                </div>
              </div>
-             <div>
-                <p className="font-bold text-sm truncate w-24">{profile.username}</p>
-                <p className="text-xs text-gold font-mono tracking-widest text-shadow">Lvl {profile.level}</p>
-             </div>
-             <div className="text-xs text-coral font-bold ml-auto flex flex-col items-center">
-                🔥 <span>{profile.streak}</span>
+             
+             <div className="flex items-center justify-between mt-1 pt-2 border-t border-white/5">
+                <div className="text-xs text-coral font-black flex items-center gap-1.5 px-2 py-1 bg-coral/10 rounded-lg">
+                   🔥 <span className="text-sm">{profile.streak}</span>
+                </div>
+                <StreakShield />
              </div>
           </div>
         )}
@@ -116,11 +156,23 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             );
           })}
         </nav>
+
+        {/* Logout Button */}
+        <div className="mt-auto pt-6 border-t border-white/5">
+           <button 
+              onClick={handleLogout}
+              className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-muted hover:text-coral hover:bg-white/5 opacity-80 hover:opacity-100 transition-all group"
+           >
+              <LogOut className="w-5 h-5 group-hover:drop-shadow-[0_0_8px_rgba(255,95,87,0.5)]" />
+              <span className="text-[15px] font-medium">Logout</span>
+           </button>
+        </div>
       </aside>
 
       {/* Main Content */}
       <main className="flex-1 w-full min-h-screen overflow-x-hidden relative z-10">
-        <div className="max-w-[1200px] mx-auto min-h-full pb-24 md:pb-8">
+        <div className="max-w-[1200px] mx-auto min-h-full pb-24 md:pb-8 p-4">
+          <XPBoosterBanner />
           {children}
         </div>
       </main>

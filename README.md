@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚡ RetireQuest: Level Up Your Financial Future
 
-## Getting Started
+**RetireQuest** is a premium, gamified financial planning application designed for Gen Z. It transforms boring retirement planning into an engaging journey with interactive quests, AI-driven coaching, and a dynamic "Future Avatar" that reacts to your saving habits.
 
-First, run the development server:
+## 🚀 Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+*   **RetireBot (AI Coach):** A Groq-powered AI companion that provides real-time financial advice using context from a custom-trained ML knowledge base.
+*   **Future Avatar:** A visual representation of your future self that evolves based on your current saving streaks and XP.
+*   **The Academy:** Bite-sized, Gen-Z friendly financial literacy modules.
+*   **Quest Log:** Gamified financial tasks (e.g., "First SIP Starter", "Tax Saver Pro") with XP rewards.
+*   **Live Simulation:** Multi-step onboarding that collects real identity, age, and income data to personalize your wealth-building path.
+
+## 🛠️ Tech Stack
+
+*   **Frontend:** Next.js 14 (App Router), TypeScript, Tailwind CSS, Framer Motion (Animations), Lucide (Icons).
+*   **Backend:** Next.js API Routes (Edge-ready), Supabase SSR (Auth & DB).
+*   **AI Engine:** Groq (Llama 3.3 70B), Custom Python RAG Service.
+*   **Database:** Supabase (PostgreSQL with RLS), Real-time sync.
+
+## ⚙️ Setup & Installation
+
+### 1. Prerequisites
+*   Node.js (v18+)
+*   NPM / Yarn
+*   A Supabase Project
+*   Groq API Key (Optional for Demo Mode)
+
+### 2. Environment Configuration
+Create a `.env.local` in the root directory:
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+GROQ_API_KEY=your_groq_api_key
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Install Dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Run Development Server
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🏗️ Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+*   `/app`: Next.js pages and API routes.
+*   `/components`: Reusable UI components and gamification elements.
+*   `/lib`: Core logic, Supabase client, and AI integrations (Zustand stores).
+*   `/ml_service`: Python-based RAG service for the AI knowledge base.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Built with ❤️ for the Hackathon by AntiGray Team.*

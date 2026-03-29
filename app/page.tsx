@@ -1,3 +1,4 @@
+"use client";
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
@@ -9,7 +10,7 @@ export default function LandingPage() {
       <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[80%] bg-purple/10 blur-[150px] pointer-events-none rounded-full" />
       
       {/* Navbar */}
-      <nav className="flex items-center justify-between p-6 z-10 glass border-b border-white/5 sticky top-0">
+      <nav className="flex items-center justify-between p-6 z-50 glass border-b border-white/5 sticky top-0 backdrop-blur-xl">
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-black font-bold shadow-[0_0_15px_rgba(245,184,61,0.4)]">
             ⚡
@@ -19,11 +20,23 @@ export default function LandingPage() {
           </span>
         </div>
         <div className="flex items-center gap-4">
-          <Link href="/login" className="text-sm font-semibold hover:text-gold transition-colors">
-            Login
+          <Link href="/login">
+            <motion.button 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="text-sm font-semibold hover:text-gold transition-colors px-4 py-2"
+            >
+              Login
+            </motion.button>
           </Link>
-          <Link href="/login" className="bg-white text-black px-5 py-2 rounded-full font-bold text-sm hover:scale-105 active:scale-95 transition-transform shadow-[0_0_20px_rgba(255,255,255,0.3)]">
-            Start Quest
+          <Link href="/login">
+            <motion.button 
+              whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(255,255,255,0.4)" }}
+              whileTap={{ scale: 0.95 }}
+              className="bg-white text-black px-5 py-2 rounded-full font-bold text-sm transition-transform shadow-[0_0_20px_rgba(255,255,255,0.3)]"
+            >
+              Start Quest
+            </motion.button>
           </Link>
         </div>
       </nav>
@@ -46,11 +59,23 @@ export default function LandingPage() {
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 pt-8">
-          <Link href="/login" className="gold-gradient text-black px-8 py-4 rounded-full font-bold text-lg hover:scale-105 active:scale-95 transition-transform shadow-[0_0_30px_rgba(245,184,61,0.5)] flex items-center justify-center gap-2">
-            Start Your Journey 🚀
+          <Link href="/login">
+            <motion.button 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="gold-gradient text-black px-8 py-4 rounded-full font-bold text-lg shadow-[0_0_30px_rgba(245,184,61,0.5)] flex items-center justify-center gap-2"
+            >
+              Start Your Journey 🚀
+            </motion.button>
           </Link>
-          <Link href="#demo" className="glass px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition-colors flex items-center justify-center hover:scale-105 active:scale-95">
-            View Live Demo
+          <Link href="#demo">
+            <motion.button 
+              whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.15)" }}
+              whileTap={{ scale: 0.95 }}
+              className="glass px-8 py-4 rounded-full font-bold text-lg transition-colors flex items-center justify-center"
+            >
+              View Live Demo
+            </motion.button>
           </Link>
         </div>
 

@@ -10,23 +10,10 @@ import Link from 'next/link';
 export default function DashboardPage() {
   const { profile, setProfile } = useUserStore();
 
-  // Mock fetching profile
+  // Profile is now fetched in the app/(app)/layout.tsx and managed by the store
   useEffect(() => {
-    if (!profile) {
-      setProfile({
-        id: '1',
-        username: 'Alex99',
-        age: 24,
-        level: 3,
-        xp: 1250,
-        streak: 5,
-        totalSaved: 42500,
-        monthlyIncome: 65000,
-        riskLevel: 'aggressive',
-        avatarStage: 1
-      });
-    }
-  }, [profile, setProfile]);
+    // We don't need mock data anymore as profile is populated from Supabase in the root layout
+  }, [profile]);
 
   if (!profile) return <div className="p-8 font-mono animate-pulse text-gold">Loading Player Data... ⚡</div>;
 
